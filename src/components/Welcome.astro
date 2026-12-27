@@ -31,38 +31,29 @@
 		</div>
 
 		<div class="project-grid">
-			<a class="project project-large project-coral" href="#contact">
-				<div class="project-meta"><span>01</span><span>Product design</span></div>
+			<a class="project project-coral" href="https://github.com/yes-12/TAXES-The-Game" target="_blank" rel="noopener noreferrer">
+				<div class="project-meta"><span>01</span><span>Pygame · Indie game</span></div>
 				<div class="project-art art-orbit" aria-hidden="true">
 					<div class="orbit orbit-one"></div>
 					<div class="orbit orbit-two"></div>
 					<div class="orbit-core"></div>
 				</div>
 				<div class="project-footer">
-					<h3>Orbit</h3>
-					<span>Strategy · Identity · Digital</span>
+					<h3>TAXES: The Game</h3>
+					<span>Python · Pygame</span>
 				</div>
 			</a>
 
-			<a class="project project-blue" href="#contact">
-				<div class="project-meta"><span>02</span><span>Web experience</span></div>
+			<a class="project project-blue" href="https://archive.loganonline.link" target="_blank" rel="noopener noreferrer">
+				<div class="project-meta"><span>02</span><span>Interactive collection</span></div>
 				<div class="project-art art-steps" aria-hidden="true">
 					<div class="step step-one"></div>
 					<div class="step step-two"></div>
 					<div class="step step-three"></div>
 				</div>
 				<div class="project-footer">
-					<h3>Northline</h3>
-					<span>Design · Development</span>
-				</div>
-			</a>
-
-			<a class="project project-cream" href="#contact">
-				<div class="project-meta"><span>03</span><span>Brand platform</span></div>
-				<div class="project-art art-type" aria-hidden="true">Aa</div>
-				<div class="project-footer">
-					<h3>Sunday Press</h3>
-					<span>Editorial · E-commerce</span>
+					<h3>Logan’s Forgotten Archive</h3>
+					<span>Web demos · Experiments</span>
 				</div>
 			</a>
 		</div>
@@ -232,7 +223,7 @@
 	.section-heading p { margin: 0; font-size: 13px; }
 	.project-grid {
 		display: grid;
-		grid-template-columns: 1.35fr 0.65fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 20px;
 	}
 	.project {
@@ -247,10 +238,8 @@
 		transition: transform 220ms ease;
 	}
 	.project:hover { transform: translateY(-5px); }
-	.project-large { grid-row: span 2; min-height: 940px; }
 	.project-coral { background: #e85c45; }
 	.project-blue { background: #9dc7dd; }
-	.project-cream { background: #ded7c7; }
 	.project-meta, .project-footer {
 		display: flex;
 		justify-content: space-between;
@@ -365,7 +354,6 @@
 		.hero-bottom p { margin-left: 0; max-width: 360px; }
 		.work { padding: 60px 24px 72px; }
 		.project-grid { grid-template-columns: 1fr 1fr; }
-		.project-large { grid-column: 1 / -1; grid-row: auto; min-height: 620px; }
 		.project { min-height: 420px; }
 		.about { padding: 80px 24px 100px; grid-template-columns: 1fr 3fr; }
 		.about-copy p { margin-left: 20%; }
@@ -382,7 +370,6 @@
 		.round-link { width: 82px; height: 82px; }
 		.section-heading h2 { font-size: 36px; }
 		.project-grid { grid-template-columns: 1fr; }
-		.project-large { min-height: 520px; }
 		.project { min-height: 380px; }
 		.project-footer h3 { font-size: 30px; }
 		.project-footer span { display: none; }
