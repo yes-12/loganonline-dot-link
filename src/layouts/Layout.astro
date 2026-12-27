@@ -1,3 +1,36 @@
+---
+interface Props {
+	title: string;
+	description: string;
+	canonicalPath?: string;
+}
+
+const { title, description, canonicalPath = Astro.url.pathname } = Astro.props;
+const siteUrl = Astro.site ?? new URL('https://loganonline.link');
+const canonicalUrl = new URL(canonicalPath, siteUrl).href;
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': `${siteUrl.href}#website`,
+			url: siteUrl.href,
+			name: 'Logan — Code, Experiments & Side Projects',
+			description,
+			publisher: { '@id': `${siteUrl.href}#person` },
+		},
+		{
+			'@type': 'Person',
+			'@id': `${siteUrl.href}#person`,
+			name: 'Logan',
+			url: siteUrl.href,
+			email: 'mailme@loganonline.link',
+			jobTitle: 'Independent developer',
+			sameAs: ['https://github.com/Yes-12'],
+		},
+	],
+};
+---
 <!doctype html>
 <html lang="en">
 	<head>
@@ -7,8 +40,18 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Code, experiments, and side projects by Logan." />
-		<title>Logan — Code & Experiments</title>
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:site_name" content="Logan — Code, Experiments & Side Projects" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 	</head>
 	<body>
 		<slot />

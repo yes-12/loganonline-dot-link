@@ -1,5 +1,5 @@
 ---
-<main>
+<header>
 	<nav class="nav" aria-label="Main navigation">
 		<a class="brand" href="/" aria-label="Logan home">
 			<span class="brand-mark">L</span>
@@ -11,7 +11,9 @@
 			<a class="nav-cta" href="mailto:mailme@loganonline.link">Let's talk <span aria-hidden="true">↗</span></a>
 		</div>
 	</nav>
+</header>
 
+<main>
 	<section class="hero" aria-labelledby="hero-title">
 		<div class="eyebrow"><span></span> Independent developer</div>
 		<h1 id="hero-title"><em>Code, experiments,</em><br />and side projects.</h1>
@@ -32,53 +34,57 @@
 
 		<div class="project-grid">
 			<a class="project project-coral" href="https://github.com/yes-12/TAXES-The-Game" target="_blank" rel="noopener noreferrer">
-				<div class="project-meta"><span>01</span><span>Pygame · Indie game</span></div>
-				<div class="project-art art-orbit" aria-hidden="true">
-					<div class="orbit orbit-one"></div>
-					<div class="orbit orbit-two"></div>
-					<div class="orbit-core"></div>
-				</div>
-				<div class="project-footer">
-					<h3>TAXES: The Game</h3>
-					<span>Python · Pygame</span>
-				</div>
+				<article class="project-content" aria-labelledby="taxes-title">
+					<div class="project-meta"><span>01</span><span>Pygame · Indie game</span></div>
+					<div class="project-art art-orbit" aria-hidden="true">
+						<div class="orbit orbit-one"></div>
+						<div class="orbit orbit-two"></div>
+						<div class="orbit-core"></div>
+					</div>
+					<div class="project-footer">
+						<h3 id="taxes-title">TAXES: The Game</h3>
+						<span>Python · Pygame</span>
+					</div>
+				</article>
 			</a>
 
 			<a class="project project-blue" href="https://archive.loganonline.link" target="_blank" rel="noopener noreferrer">
-				<div class="project-meta"><span>02</span><span>Interactive collection</span></div>
-				<div class="project-art art-steps" aria-hidden="true">
-					<div class="step step-one"></div>
-					<div class="step step-two"></div>
-					<div class="step step-three"></div>
-				</div>
-				<div class="project-footer">
-					<h3>Logan’s Forgotten Archive</h3>
-					<span>Web demos · Experiments</span>
-				</div>
+				<article class="project-content" aria-labelledby="archive-title">
+					<div class="project-meta"><span>02</span><span>Interactive collection</span></div>
+					<div class="project-art art-steps" aria-hidden="true">
+						<div class="step step-one"></div>
+						<div class="step step-two"></div>
+						<div class="step step-three"></div>
+					</div>
+					<div class="project-footer">
+						<h3 id="archive-title">Logan’s Forgotten Archive</h3>
+						<span>Web demos · Experiments</span>
+					</div>
+				</article>
 			</a>
 		</div>
 	</section>
 
-	<section class="about" id="about">
+	<section class="about" id="about" aria-labelledby="about-title">
 		<p class="about-label">About me</p>
 		<div class="about-copy">
-			<h2>Built by hand,<br />one odd idea at a time.</h2>
+			<h2 id="about-title">Built by hand,<br />one odd idea at a time.</h2>
 			<p>I’m Logan—an independent developer in America. This is my corner of the internet for experiments, useful tools, and projects that start with “what if?”</p>
 		</div>
 	</section>
 
-	<section class="contact" id="contact">
-		<p>Have a project in mind?</p>
+	<section class="contact" id="contact" aria-labelledby="contact-title">
+		<h2 id="contact-title">Have a project in mind?</h2>
 		<a href="mailto:mailme@loganonline.link">mailme@loganonline.link <span aria-hidden="true">↗</span></a>
 	</section>
-
-	<footer>
-		<p>© 2026 Logan</p>
-		<div>
-			<a href="https://github.com/Yes-12" target="_blank" rel="noopener noreferrer">GitHub</a>
-		</div>
-	</footer>
 </main>
+
+<footer>
+	<p>© 2026 Logan</p>
+	<div>
+		<a href="https://github.com/Yes-12" target="_blank" rel="noopener noreferrer">GitHub</a>
+	</div>
+</footer>
 
 <style>
 	:global(*) { box-sizing: border-box; }
@@ -238,6 +244,13 @@
 		transition: transform 220ms ease;
 	}
 	.project:hover { transform: translateY(-5px); }
+	.project-content {
+		position: relative;
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		justify-content: space-between;
+	}
 	.project-coral { background: #e85c45; }
 	.project-blue { background: #9dc7dd; }
 	.project-meta, .project-footer {
@@ -324,7 +337,7 @@
 		background: #171714;
 		color: #f3f0e8;
 	}
-	.contact p { margin: 0 0 28px; font-size: 14px; }
+	.contact h2 { margin: 0 0 28px; font-size: 14px; font-weight: 400; }
 	.contact a {
 		font-family: Georgia, serif;
 		font-size: clamp(38px, 5.5vw, 78px);
