@@ -1,17 +1,9 @@
 ---
-<header>
-	<nav class="nav" aria-label="Main navigation">
-		<a class="brand" href="/" aria-label="Logan home">
-			<span class="brand-mark">L</span>
-			<span>Logan</span>
-		</a>
-		<div class="nav-links">
-			<a href="#work">Work</a>
-			<a href="#about">About</a>
-			<a class="nav-cta" href="mailto:mailme@loganonline.link">Let's talk <span aria-hidden="true">↗</span></a>
-		</div>
-	</nav>
-</header>
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+---
+
+<SiteHeader />
 
 <main>
 	<section class="hero" aria-labelledby="hero-title">
@@ -79,69 +71,10 @@
 	</section>
 </main>
 
-<footer>
-	<p>© 2026 Logan</p>
-	<div>
-		<a href="https://github.com/Yes-12" target="_blank" rel="noopener noreferrer">GitHub</a>
-	</div>
-</footer>
+<SiteFooter />
 
 <style>
-	:global(*) { box-sizing: border-box; }
-	:global(html) { scroll-behavior: smooth; }
-	:global(body) {
-		margin: 0;
-		color: #171714;
-		background: #f3f0e8;
-		font-family: Arial, Helvetica, sans-serif;
-		-webkit-font-smoothing: antialiased;
-	}
-	:global(a) { color: inherit; }
 	main { min-height: 100vh; overflow: hidden; }
-
-	.nav {
-		height: 96px;
-		max-width: 1440px;
-		margin: 0 auto;
-		padding: 0 48px;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		border-bottom: 1px solid rgba(23, 23, 20, 0.12);
-	}
-	.brand {
-		display: flex;
-		align-items: center;
-		gap: 11px;
-		text-decoration: none;
-		font-size: 15px;
-		font-weight: 700;
-		letter-spacing: -0.02em;
-	}
-	.brand-mark {
-		width: 38px;
-		height: 38px;
-		display: grid;
-		place-items: center;
-		border: 1px solid #171714;
-		border-radius: 50%;
-		font-family: Georgia, serif;
-		font-size: 13px;
-		font-style: italic;
-	}
-	.nav-links { display: flex; align-items: center; gap: 38px; }
-	.nav-links a {
-		text-decoration: none;
-		font-size: 14px;
-	}
-	.nav-links a:not(.nav-cta):hover { text-decoration: underline; text-underline-offset: 5px; }
-	.nav-cta {
-		padding: 12px 18px;
-		border: 1px solid #171714;
-		border-radius: 999px;
-		transition: 180ms ease;
-	}
-	.nav-cta:hover { background: #171714; color: #f3f0e8; }
 
 	.hero {
 		max-width: 1440px;
@@ -346,22 +279,7 @@
 	}
 	.contact a span { color: #ef5b43; }
 	.contact a:hover { color: #efb6a8; }
-	footer {
-		max-width: 1440px;
-		margin: 0 auto;
-		padding: 22px 48px 34px;
-		display: flex;
-		justify-content: space-between;
-		font-size: 12px;
-	}
-	footer p { margin: 0; }
-	footer div { display: flex; gap: 24px; }
-	footer a { text-decoration: none; }
-	footer a:hover { text-decoration: underline; }
-
 	@media (max-width: 900px) {
-		.nav { height: 80px; padding: 0 24px; }
-		.nav-links a:not(.nav-cta) { display: none; }
 		.hero { min-height: 560px; padding: 68px 24px 36px; }
 		h1 { font-size: clamp(56px, 13vw, 88px); margin-top: 70px; }
 		.hero-bottom p { margin-left: 0; max-width: 360px; }
@@ -371,12 +289,8 @@
 		.about { padding: 80px 24px 100px; grid-template-columns: 1fr 3fr; }
 		.about-copy p { margin-left: 20%; }
 		.contact { max-width: calc(100% - 48px); padding: 42px 32px; }
-		footer { padding-inline: 24px; }
 	}
 	@media (max-width: 620px) {
-		.nav { height: 72px; }
-		.brand > span:last-child { display: none; }
-		.nav-cta { padding: 10px 14px; }
 		.hero { min-height: 520px; padding-top: 52px; }
 		h1 { margin: 44px 0 36px; font-size: 54px; line-height: 0.92; }
 		.hero-bottom p { max-width: 240px; font-size: 15px; }
@@ -391,7 +305,5 @@
 		.about-copy p { margin-left: 0; font-size: 17px; }
 		.contact { padding: 36px 24px; }
 		.contact a { font-size: 29px; overflow-wrap: anywhere; }
-		footer { align-items: flex-start; }
-		footer div { gap: 12px; }
 	}
 </style>

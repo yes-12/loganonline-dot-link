@@ -1,0 +1,155 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('posts');
+
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const publishedTime = post.data.date.toISOString();
+const publishedDate = publishedTime.slice(0, 10);
+---
+
+<Layout
+	title={post.data.title}
+	description={post.data.summary}
+	canonicalPath={`/blog/${encodeURIComponent(post.id)}`}
+	type="article"
+	publishedTime={publishedTime}
+>
+	<SiteHeader />
+	<main class="article-main">
+		<article class="blog-article">
+			<header class="article-header">
+				<a class="back-link" href="/blog">← All posts</a>
+				<p class="eyebrow">Notes from the workbench</p>
+				<h1>{post.data.title}</h1>
+				<p class="summary">{post.data.summary}</p>
+				<time datetime={publishedDate}>
+					{post.data.date.toLocaleDateString('en-US', {
+						year: 'numeric',
+						month: 'long',
+						day: 'numeric',
+						timeZone: 'UTC',
+					})}
+				</time>
+			</header>
+			<div class="prose">
+				<Content />
+			</div>
+		</article>
+	</main>
+	<SiteFooter />
+</Layout>
+
+<style>
+	.article-main {
+		max-width: 1000px;
+		min-height: calc(100vh - 180px);
+		margin: 0 auto;
+		padding: 54px 48px 112px;
+	}
+	.blog-article { max-width: 760px; margin: 0 auto; }
+	.article-header {
+		padding-bottom: 42px;
+		border-bottom: 1px solid rgba(23, 23, 20, 0.18);
+	}
+	.back-link {
+		display: inline-block;
+		margin-bottom: 58px;
+		font-size: 13px;
+		text-decoration: none;
+	}
+	.back-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+	.eyebrow {
+		margin: 0 0 18px;
+		color: #ef5b43;
+		font-size: 12px;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+	}
+	h1 {
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(46px, 7vw, 78px);
+		font-weight: 400;
+		line-height: 0.98;
+		letter-spacing: -0.06em;
+	}
+	.summary {
+		max-width: 680px;
+		margin: 22px 0;
+		font-size: 19px;
+		line-height: 1.55;
+	}
+	time { color: #625e55; font-size: 13px; }
+	.prose { padding-top: 38px; font-size: 17px; line-height: 1.75; }
+	.prose :global(h2) {
+		margin: 42px 0 14px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 34px;
+		font-weight: 400;
+		line-height: 1.15;
+		letter-spacing: -0.04em;
+	}
+	.prose :global(h3) {
+		margin: 32px 0 12px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 25px;
+		font-weight: 400;
+	}
+	.prose :global(p) { margin: 0 0 22px; }
+	.prose :global(a) { text-decoration-color: #ef5b43; text-underline-offset: 3px; }
+	.prose :global(ul), .prose :global(ol) { padding-left: 1.4em; }
+	.prose :global(li) { margin: 8px 0; }
+	.prose :global(table) {
+		width: 100%;
+		margin: 28px 0;
+		border-collapse: collapse;
+		text-align: left;
+	}
+	.prose :global(th), .prose :global(td) {
+		padding: 12px 16px;
+		border-bottom: 1px solid rgba(23, 23, 20, 0.16);
+	}
+	.prose :global(th) {
+		background: rgba(23, 23, 20, 0.05);
+		border-bottom: 2px solid rgba(23, 23, 20, 0.65);
+		font-weight: 600;
+	}
+	.prose :global(blockquote) {
+		margin: 30px 0;
+		padding-left: 22px;
+		border-left: 2px solid #ef5b43;
+		color: #625e55;
+	}
+	.prose :global(code) {
+		padding: 2px 5px;
+		background: rgba(23, 23, 20, 0.07);
+		font-size: 0.9em;
+	}
+	.prose :global(pre) {
+		overflow-x: auto;
+		padding: 20px;
+		background: #171714;
+		color: #f3f0e8;
+		font-size: 14px;
+	}
+	.prose :global(pre code) { padding: 0; background: none; }
+	@media (max-width: 620px) {
+		.article-main { min-height: calc(100vh - 144px); padding: 36px 24px 80px; }
+		.back-link { margin-bottom: 46px; }
+		.summary { font-size: 17px; }
+		.prose { font-size: 16px; }
+		.prose :global(h2) { font-size: 30px; }
+	}
+</style>

@@ -1,0 +1,122 @@
+---
+import { getCollection } from 'astro:content';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Layout from '../../layouts/Layout.astro';
+
+const posts = (await getCollection('posts')).sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title),
+);
+---
+
+<Layout
+	title="Blog | Logan"
+	description="Notes on code, experiments, and side projects by Logan."
+	canonicalPath="/blog"
+>
+	<SiteHeader />
+	<main class="blog-main">
+		<header class="page-header">
+			<p class="eyebrow">Notes from the workbench</p>
+			<h1>The Blog</h1>
+			<p class="intro">Writing about code, experiments, and whatever I’m building along the way.</p>
+		</header>
+
+		<section aria-labelledby="posts-heading">
+			<h2 id="posts-heading" class="visually-hidden">All posts</h2>
+			<div class="post-list">
+				{posts.map((post) => (
+					<article class="post-preview">
+							<time datetime={post.data.date.toISOString().slice(0, 10)}>
+							{post.data.date.toLocaleDateString('en-US', {
+								year: 'numeric',
+								month: 'long',
+								day: 'numeric',
+									timeZone: 'UTC',
+							})}
+						</time>
+						<h2><a href={`/blog/${encodeURIComponent(post.id)}`}>{post.data.title}</a></h2>
+						<p>{post.data.summary}</p>
+						<a class="read-link" href={`/blog/${encodeURIComponent(post.id)}`}>
+							Read post <span aria-hidden="true">↗</span>
+						</a>
+					</article>
+				))}
+			</div>
+		</section>
+	</main>
+	<SiteFooter />
+</Layout>
+
+<style>
+	.blog-main {
+		max-width: 1000px;
+		min-height: calc(100vh - 180px);
+		margin: 0 auto;
+		padding: 88px 48px 112px;
+	}
+	.page-header { max-width: 680px; margin-bottom: 76px; }
+	.eyebrow {
+		margin: 0 0 22px;
+		color: #ef5b43;
+		font-size: 12px;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+	}
+	h1 {
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(64px, 9vw, 104px);
+		font-weight: 400;
+		line-height: 0.95;
+		letter-spacing: -0.065em;
+	}
+	.intro {
+		max-width: 560px;
+		margin: 24px 0 0;
+		font-size: 18px;
+		line-height: 1.6;
+	}
+	.post-list { border-top: 1px solid rgba(23, 23, 20, 0.18); }
+	.post-preview {
+		padding: 30px 0 34px;
+		border-bottom: 1px solid rgba(23, 23, 20, 0.18);
+	}
+	time {
+		color: #625e55;
+		font-size: 13px;
+	}
+	.post-preview h2 {
+		margin: 12px 0 8px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(28px, 4vw, 38px);
+		font-weight: 400;
+		letter-spacing: -0.04em;
+	}
+	.post-preview h2 a { text-decoration: none; }
+	.post-preview h2 a:hover { color: #ef5b43; }
+	.post-preview > p { max-width: 680px; margin: 0; line-height: 1.6; }
+	.read-link {
+		display: inline-block;
+		margin-top: 18px;
+		font-size: 13px;
+		text-decoration: none;
+	}
+	.read-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+	@media (max-width: 620px) {
+		.blog-main { min-height: calc(100vh - 144px); padding: 64px 24px 80px; }
+		.page-header { margin-bottom: 54px; }
+		.intro { font-size: 16px; }
+	}
+</style>
