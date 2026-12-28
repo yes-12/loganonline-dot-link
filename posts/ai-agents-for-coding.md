@@ -30,10 +30,10 @@ One of the most common arguments for why coding agents are bad is the claim that
 
 I also hear that AI is using up all the water, and that just seems inaccurate. AI does use some water, but not in the amounts that people think it is using. I will compare 2 things: golf courses and AI data centers.
 
-| US Golf Courses | AI Data Centers | Resource |
-| :--- | :--- | :--- |
-| ~531 billion | ~17.4 billion | Water, gallons/year |
-| ~2.24 million | ~25,000 | Land, achers|
+| US Golf Courses | AI Data Centers | Resource            |
+| :-------------- | :-------------- | :------------------ |
+| ~531 billion    | ~17.4 billion   | Water, gallons/year |
+| ~2.24 million   | ~25,000         | Land, acers         |
 
 See how the AI data centers are using far fewer resources total than golf courses. I don't hear people complaining that golf is taking up all our water, though.
 
